@@ -9,10 +9,6 @@ metadata:
 
 # Babysit a PR
 
-## Invocation
-
-Use this skill when explicitly named or when the request matches its purpose. Copilot Chat Agent mode is a supported entry point; no manual CLI command is required. Other supported host invocation methods are not restricted. Internal terminal tools may be used.
-
 Goal: carry a pull request (GitHub) or merge request (GitLab) from "just opened" to "nothing left
 unanswered," without the human having to sit and refresh the page. "PR" below means either.
 
@@ -246,7 +242,19 @@ One invocation gets the initial harvest plus at most two consolidated repair pus
 re-review cycles unless the user explicitly asks to continue. After each push you start the next
 round yourself. How depends on the reviewer, because they are triggered in three different ways:
 
-- For debate-review, invoke the installed Copilot debate-review skill against the current PR head. If independent reviewers are unavailable, report the gap; never claim a clean debate.
+- debate-review is a local script, not a bot, and it works on both forges. You run it, it does the
+  whole review while you wait, and it exits once the review is posted. Nothing to mention, nothing
+  to poll:
+
+  ```bash
+  node "<debate-review skill-dir>/scripts/review-pr.mjs" <pr-url>
+  ```
+
+  (`<debate-review skill-dir>` is wherever that skill is installed, `~/.agents/skills/debate-review`
+  on a standard install.) Run it in the background, keep working, and harvest the moment the command
+  exits. It prints the review URL; exit code 3 means this head was already reviewed. It reviews
+  exactly one head sha per run, so a run after a push always produces a fresh round. A run takes
+  10 to 20 minutes.
 - Codex is a GitHub app (there is no GitLab equivalent). Mention `@codex review` in a PR comment,
   then wait. It answers 8 to 15 minutes later, against whatever head was current when it ran. Check
   `commit_id` on its review before believing it covers your push.

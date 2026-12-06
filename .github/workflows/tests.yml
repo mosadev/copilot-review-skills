@@ -23,3 +23,7 @@ jobs:
           test -f "$target/.github/skills/debate-review/SKILL.md"
           test -f "$target/.github/skills/babysit-pr/SKILL.md"
           if bash scripts/install.sh "$target"; then exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/*.test.mjs
