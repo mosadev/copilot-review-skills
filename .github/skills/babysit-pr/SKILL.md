@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: "Manually requested babysit-pr in interactive GitHub Copilot Chat only; verify, fix, reply and resolve PR findings."
+description: "Babysit a pull request through its bot review rounds: verify, fix, reply, resolve. Use for any babysit or watch-the-PR ask."
 license: MIT
 compatibility: Requires `gh` (GitHub) or `glab` (GitLab) authenticated, plus `jq` and bash for the thread harvester.
 metadata:
@@ -9,9 +9,9 @@ metadata:
 
 # Babysit a PR
 
-## Manual Copilot Chat invocation
+## Invocation
 
-Start this skill only when the user explicitly names it in an interactive GitHub Copilot Chat request in Agent mode. Do not start from generic review requests, PR events, scheduled jobs, automatic code review, or Copilot CLI. If the host is known to be CLI or automated, stop. If the invocation surface is unclear, ask the user to confirm interactive Chat before proceeding. Internal terminal commands are implementation tools, not skill entry points.
+Use this skill when explicitly named or when the request matches its purpose. Copilot Chat Agent mode is a supported entry point; no manual CLI command is required. Other supported host invocation methods are not restricted. Internal terminal tools may be used.
 
 Goal: carry a pull request (GitHub) or merge request (GitLab) from "just opened" to "nothing left
 unanswered," without the human having to sit and refresh the page. "PR" below means either.
