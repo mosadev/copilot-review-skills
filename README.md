@@ -14,9 +14,9 @@ On Windows PowerShell:
 
 Review and commit the copied .github/skills directories in each target repository. Existing skills are not overwritten. Open the target repository in an IDE supporting GitHub Copilot Chat Agent mode and repository agent skills. Install and authenticate gh; babysit also needs bash and jq (Git Bash or WSL on Windows).
 
-## Run from Copilot Chat only
+## Run from Copilot Chat
 
-Select Agent mode in the Copilot Chat box. Explicitly name the skill. No CLI skill invocation is needed; terminal commands below are installation only, and Copilot may use terminal tools internally. Do not invoke via Copilot CLI or automated events. This is an instruction-level restriction, not a platform-enforced exclusion of CLI discovery.
+Select Agent mode in the Copilot Chat box. Name the skill or describe the task naturally. No manual CLI invocation is required. Other supported invocation methods remain available; automatic PR or scheduled execution requires separate configuration.
 
 Ask Copilot: "Use debate-review to review PR #123 without posting" or "Use babysit-pr to handle review findings on PR #123."
 
